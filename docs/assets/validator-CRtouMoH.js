@@ -1,0 +1,1 @@
+import{ja as e}from"./icon-DiFMr8co.js";var t=t=>[``,...e].includes(t);export{t};

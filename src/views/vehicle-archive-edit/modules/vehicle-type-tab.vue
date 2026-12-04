@@ -225,6 +225,7 @@
 </template>
 
 <script setup lang="ts">
+  import { validateArtFormForSubmit } from '@/utils/form/validate-art-form'
   import { h } from 'vue'
   import ArtEmptyState from '@/components/core/feedback/art-empty-state/index.vue'
   import { ElButton, ElImage, ElMessage, ElTreeV2, type TreeV2Instance } from 'element-plus'
@@ -749,11 +750,7 @@
       hasAuth(permission)
     saving.value = true
     try {
-      try {
-        await formRef.value?.validate()
-      } catch {
-        return
-      }
+      if (!(await validateArtFormForSubmit(formRef.value))) return
       if (!isCurrent()) return
       const result = await saveVehicleTypeProfile(
         {
